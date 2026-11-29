@@ -15,7 +15,7 @@ Works in Linked Mode (reads the MHL INI) or Standalone Mode (everything is set i
 It saves AppData folders (AppDat), settings files in the program folder (Set) and registry keys (Reg).
 Can also work as a companion tool for MHL.
 
-설치된 앱의 설정을 포터블 런처 MHL 의 표준 `{RawDat}` 구조로 저장합니다.  
+설치된 앱의 설정을 포터블 런처 MHL의 표준 `{RawDat}` 구조로 저장합니다.  
 연동 모드(MHL INI 참조)와 독립 모드(자체 INI 에 직접 지정)로 동작합니다.  
 앱데이터 폴더(AppDat), 프로그램 폴더의 설정 파일(Set), 레지스트리 키(Reg)를 저장합니다.  
 MHL 의 보조 도구로 사용할 수 있습니다.
