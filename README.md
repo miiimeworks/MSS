@@ -52,8 +52,8 @@ The three sections `[AppDat]` / `[Set]` / `[Reg]` run in this order.
 
 **[사용 방법]**
 
-`[AppDat]` / `[Set]` / `[Reg]` 3개 섹션이 이 순서로 실행됩니다.  
-`[Source]` / `[AppDat]` / `[Set]` / `[Reg]` 는 각각 `LinkedMode` 설정을 가지며, 소스 정보를 어디에서 읽을지 선택합니다.
+`[AppDat]` / `[Set]` / `[Reg]` 3개 섹션이 이 순서로 실행.  
+`[Source]` / `[AppDat]` / `[Set]` / `[Reg]` 는 각각 `LinkedMode` 설정을 가지며, 소스 정보를 어디에서 읽을지 선택.
 
 ### Standalone Mode
 
@@ -88,18 +88,18 @@ An error occurs if one entry finds two or more files, or if no entry finds a fil
 **[연동 모드]**
 
 - `LinkedMode=1` 이면 그 섹션의 소스 정보를 MIIIMESettingsSaver.exe 와 동일한 경로에서 `LinkedIniName` 으로 찾은
-MHL INI 에서 읽습니다.  
+MHL INI 에서 읽음.  
 `[Source]` = `RawDataPath`(저장 경로) / `[AppDat]` = `AppName` / `[Set]` = `RunPath` / `[Reg]` = `AppName` + MHL INI 의 `[Registry]` 항목.
 
 - 추가 항목(벤더 폴더, 확장자, 제외 목록, 추가 레지스트리 키)은 연동 모드에서도 MIIIMESettingsSaver.ini 에 적으며,
-소스 정보에 더해서 적용됩니다.
+소스 정보에 더해서 적용.
 
-- MHL INI 는 `LinkedMode=1` 인 섹션이 하나라도 있을 때만 찾습니다.
-`LinkedMode` 가 없는 섹션은 0 으로 처리됩니다.
+- MHL INI 는 `LinkedMode=1` 인 섹션이 하나라도 있을 때만 찾음.
+`LinkedMode` 가 없는 섹션은 0 으로 처리.
 
-- `LinkedIniName`([Options])은 파이프(`|`)로 구분된 우선순위 목록입니다. 예: `|*_x64_M|*_M|*_x86_M|`  
-앞에서부터 차례로 탐색하여 .ini 파일이 발견된 첫 항목을 사용합니다.  
-한 항목에서 2개 이상 발견되거나 어느 항목에서도 발견되지 않으면 에러가 발생합니다.
+- `LinkedIniName`([Options])은 파이프(`|`)로 구분된 우선순위 목록. 예: `|*_x64_M|*_M|*_x86_M|`  
+앞에서부터 차례로 탐색하여 .ini 파일이 발견된 첫 항목을 사용.  
+한 항목에서 2개 이상 발견되거나 어느 항목에서도 발견되지 않으면 에러가 발생.
 
 ### Setting tips
 
@@ -127,23 +127,23 @@ MHL INI 에서 읽습니다.
 
 - [Source] : 독립 모드용 소스 정보. `AppName`, `RunPath`(설치 폴더, [Set] 의 검색 대상), `Output`(= `{RawDat}`. 비우면 `MSS폴더\{AppName}\App\RawDat` 사용).
 
-- [AppDat] : `Local` / `Roaming` / `LocalLow` 의 폴더를 그대로 저장 (직계 폴더만). `AppName` 과 같은 이름의 폴더는 자동으로 찾습니다(`AutoAppName=1`). 벤더 폴더는 `01=Roaming|VendorName` 형식으로 추가 (와일드카드 `~` `^` 는 일반 글자 3자 이상 필요).
+- [AppDat] : `Local` / `Roaming` / `LocalLow` 의 폴더를 그대로 저장 (직계 폴더만). `AppName` 과 같은 이름의 폴더는 자동으로 찾음 (`AutoAppName=1`). 벤더 폴더는 `01=Roaming|VendorName` 형식으로 추가 (와일드카드 `~` `^` 는 일반 글자 3자 이상 필요).
 
-- [Set] : 프로그램 폴더의 설정 파일(`Ext` / `Include` / `Exclude` / `Depth` / `MaxSizeKB`)을 하위 폴더 구조를 유지하여 저장. 저장본과 같은 파일은 다시 저장하지 않습니다.
+- [Set] : 프로그램 폴더의 설정 파일(`Ext` / `Include` / `Exclude` / `Depth` / `MaxSizeKB`)을 하위 폴더 구조를 유지하여 저장. 저장본과 같은 파일은 다시 저장하지 않음.
 
-- [Reg] : 레지스트리 키를 `Reg\<항목 이름>.reg` 로 저장 (MHL INI 의 `[Registry]` 와 같은 항목 이름. 예: `01` → `01.reg`). `AutoAppName=1` 이면 `HKCU\SOFTWARE\{AppName}` 를 `00.reg` 로 저장. 값 단위 항목(`Key|ValueName`)과 공용 영역(FileExts / OpenWithProgids)은 지원하지 않습니다.
+- [Reg] : 레지스트리 키를 `Reg\<항목 이름>.reg` 로 저장 (MHL INI 의 `[Registry]` 와 같은 항목 이름. 예: `01` → `01.reg`). `AutoAppName=1` 이면 `HKCU\SOFTWARE\{AppName}` 를 `00.reg` 로 저장. 값 단위 항목(`Key|ValueName`)과 공용 영역(FileExts / OpenWithProgids)은 지원하지 않음.
 
-- `RegIni=1` : 저장한 키를 MHL 의 `[Registry]` / `[RegistryRoot]` 형식으로 `MIIIMESettingsSaver_Registry.ini` 에 저장. MHL INI 에 복사해 쓸 수 있는 초안입니다.
+- `RegIni=1` : 저장한 키를 MHL 의 `[Registry]` / `[RegistryRoot]` 형식으로 `MIIIMESettingsSaver_Registry.ini` 에 저장. MHL INI 에 복사해 쓸 수 있는 초안.
 
-- `Preview=1` : `{RawDat}` 에 아무것도 만들지 않고 저장될 목록만 로그에 기록합니다 (LogLevel 이 자동으로 1 로 올라갑니다). 레지스트리는 읽기만 합니다.
+- `Preview=1` : `{RawDat}` 에 아무것도 만들지 않고 저장될 목록만 로그에 기록 (LogLevel 이 자동으로 1 로 올라감). 레지스트리는 읽기만 함.
 
-- `Overwrite=1` : 이미 있는 항목은 `{RawDat}_bakk` (1세대)로 옮긴 뒤 저장. `Overwrite=0` 이면 건너뜁니다.
+- `Overwrite=1` : 이미 있는 항목은 `{RawDat}_bakk` (1세대)로 옮긴 뒤 저장. `Overwrite=0` 이면 건너뜀.
 
-- 레지스트리 뷰 : `HKLM\SOFTWARE` 는 MSS 빌드의 레지스트리 뷰에서 읽습니다 (x86 빌드 = 32비트 앱, x64 빌드 = 64비트 앱).
+- 레지스트리 뷰 : `HKLM\SOFTWARE` 는 MSS 빌드의 레지스트리 뷰에서 읽음 (x86 빌드 = 32비트 앱, x64 빌드 = 64비트 앱).
 
-- 저장하기 전에 대상 앱을 종료하십시오. 사용 중인 파일은 복사할 수 없습니다.
+- 저장하기 전에 대상 앱을 종료할 것. 사용 중인 파일은 복사할 수 없음.
 
-- 안전장치 : 저장 경로가 드라이브 루트 / 시스템 폴더(Windows, Program Files 등)이거나, Junction / 심볼릭 링크 폴더, 사용자 데이터 폴더(문서, 바탕화면 등)는 기본적으로 차단됩니다. 레지스트리는 `HKCU\SOFTWARE` / `HKLM\SOFTWARE` 만 허용하며 Run, Policies 등은 차단됩니다.
+- 안전장치 : 저장 경로가 드라이브 루트 / 시스템 폴더(Windows, Program Files 등)이거나, Junction / 심볼릭 링크 폴더, 사용자 데이터 폴더(문서, 바탕화면 등)는 기본적으로 차단됨. 레지스트리는 `HKCU\SOFTWARE` / `HKLM\SOFTWARE` 만 허용하며 Run, Policies 등은 차단됨.
 
 ---
 
@@ -160,7 +160,8 @@ MHL INI 에서 읽습니다.
 > This Program was created with AutoIt. Some antivirus programs may incorrectly detect it as a virus.  
 > 본 프로그램은 AutoIt으로 제작되었습니다. 일부 백신이 바이러스로 오진 할 수 있습니다. 
 
-**File Checksum (SHA-256) :** `7a88ae8e393d33512e700e688a313503e4a90a6aa5b3c3cc2edec781a6397d04`
+**File Checksum (SHA-256) :** `7a88ae8e393d33512e700e688a313503e4a90a6aa5b3c3cc2edec781a6397d04`  
+**Archive Password (False-positive prevention) :** `miiime.com`  
 
 ---
 
