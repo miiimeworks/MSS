@@ -13,7 +13,6 @@ MIIIMESettingsSaver · 미메세팅세이버
 Saves the settings of an installed app into the standard `{RawDat}` structure of MIIIME Hybrid Launcher.  
 Works in Linked Mode (reads the MHL INI) or Standalone Mode (everything is set in its own INI).  
 It saves AppData folders (AppDat), settings files in the program folder (Set) and registry keys (Reg).
-Can also work as a companion tool for MHL.
 
 설치된 앱의 설정을 미메런처의 표준 `{RawDat}` 구조로 저장합니다.  
 연동 모드(MHL INI 참조)와 독립 모드(자체 INI 에 직접 지정)로 동작합니다.  
