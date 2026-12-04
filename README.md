@@ -1,6 +1,6 @@
 # MIIIME Settings Saver (MSS™)
 
-MIIIMESettingsSaver · 미메세팅세이버
+MIIIMESaver · 미메세이버 · ミメセイバー<br>
 
 ![OS](https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows&style=flat-square)
 [![Language](https://img.shields.io/badge/Language-AutoIt-orange?logo=autoit&style=flat-square)](https://www.autoitscript.com/site/)
